@@ -13,7 +13,13 @@ def validate_symbol(ctx, param, value):
     return value
 
 
-@click.command()
+@click.group()
+def cli():
+    """Binance Futures Testnet Trading Bot"""
+    pass
+
+
+@cli.command()
 @click.option(
     "--symbol",
     required=True,
@@ -45,7 +51,7 @@ def validate_symbol(ctx, param, value):
     default=None,
     help="Limit price (required for LIMIT orders)",
 )
-def place_order(symbol, side, order_type, quantity, price):
+def order(symbol, side, order_type, quantity, price):
     if quantity <= 0:
         raise click.BadParameter("Quantity must be greater than 0.")
 
@@ -112,5 +118,50 @@ def place_order(symbol, side, order_type, quantity, price):
         raise click.Abort()
 
 
+@cli.command()
+def balance():
+    """Show futures account balance"""
+    try:
+        client = FuturesClient()
+    except ValueError as e:
+        click.echo(f"Initialization failed: {e}", err=True)
+        raise click.Abort()
+
+    try:
+        balances = client.get_account_balance()
+        click.echo()
+        click.echo("=" * 50)
+        click.echo("  FUTURES ACCOUNT BALANCE")
+        click.echo("=" * 50)
+        click.echo(f"  {'Asset':<10} {'Balance':<20} {'Available':<20}")
+        click.echo("-" * 50)
+        for b in balances:
+            asset = b.get("asset", "")
+            balance_val = b.get("balance", "0")
+            available = b.get("availableBalance", "0")
+            if float(balance_val) > 0 or float(available) > 0:
+                click.echo(f"  {asset:<10} {balance_val:<20} {available:<20}")
+        click.echo("=" * 50)
+        click.echo()
+
+    except BinanceAPIException as e:
+        click.echo()
+        click.echo(f"  Failed: API error {e.code} - {e.message}")
+        click.echo()
+        raise click.Abort()
+
+    except RequestException as e:
+        click.echo()
+        click.echo(f"  Failed: Network error - {e}")
+        click.echo()
+        raise click.Abort()
+
+    except Exception as e:
+        click.echo()
+        click.echo(f"  Failed: {e}")
+        click.echo()
+        raise click.Abort()
+
+
 if __name__ == "__main__":
-    place_order()
+    cli()

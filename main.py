@@ -1,4 +1,4 @@
-from cli import place_order
+from cli import cli
 
 if __name__ == "__main__":
-    place_order()
+    cli()

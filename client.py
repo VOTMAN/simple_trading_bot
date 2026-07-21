@@ -1,6 +1,5 @@
 import os
 import logging
-from datetime import datetime
 
 from binance.client import Client
 from binance.exceptions import BinanceAPIException
