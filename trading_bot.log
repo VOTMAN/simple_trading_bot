@@ -1,0 +1,21 @@
+// MARKET
+2026-07-21 20:10:50,142 - INFO - Initializing FuturesClient (demo mode)
+2026-07-21 20:10:50,538 - INFO - FuturesClient initialized successfully
+2026-07-21 20:10:50,538 - INFO - REQUEST: POST /fapi/v1/order - symbol=BTCUSDT side=BUY type=MARKET quantity=1.0
+2026-07-21 20:10:50,951 - INFO - RESPONSE: orderId=23169651338 status=NEW executedQty=0.0000
+2026-07-21 20:11:04,094 - INFO - Initializing FuturesClient (demo mode)
+2026-07-21 20:11:04,476 - INFO - FuturesClient initialized successfully
+2026-07-21 20:11:04,476 - INFO - REQUEST: POST /fapi/v1/order - symbol=BTCUSDT side=SELL type=MARKET quantity=1.0
+2026-07-21 20:11:04,876 - INFO - RESPONSE: orderId=23169671990 status=NEW executedQty=0.0000
+
+// LIMIT
+2026-07-21 20:12:49,239 - INFO - REQUEST: POST /fapi/v1/order - symbol=BTCUSDT side=BUY type=LIMIT quantity=0.001 price=50000.0
+2026-07-21 20:12:49,634 - INFO - RESPONSE: orderId=23169899754 status=NEW executedQty=0.0000
+2026-07-21 20:13:27,769 - INFO - Initializing FuturesClient (demo mode)
+2026-07-21 20:13:28,169 - INFO - FuturesClient initialized successfully
+2026-07-21 20:13:28,169 - INFO - REQUEST: POST /fapi/v1/order - symbol=BTCUSDT side=SELL type=LIMIT quantity=0.001 price=50000.0
+2026-07-21 20:13:28,597 - ERROR - API_ERROR: code=-4024 msg=Limit price can't be lower than 63370.79.
+2026-07-21 20:13:36,930 - INFO - Initializing FuturesClient (demo mode)
+2026-07-21 20:13:37,300 - INFO - FuturesClient initialized successfully
+2026-07-21 20:13:37,300 - INFO - REQUEST: POST /fapi/v1/order - symbol=BTCUSDT side=SELL type=LIMIT quantity=0.001 price=70000.0
+2026-07-21 20:13:37,738 - INFO - RESPONSE: orderId=23169998615 status=NEW executedQty=0.0000
