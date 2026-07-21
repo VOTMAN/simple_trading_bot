@@ -3,9 +3,8 @@
 ## Setup Instructions
 
 - Clone the repo and enter the repo
-`git clone https://github.com/VOTMAN/simple_trading_bot.git`
-
-`cd simple_trading_bot`
+```git clone https://github.com/VOTMAN/simple_trading_bot.git```
+```cd simple_trading_bot```
 
 - Initialize python environment
 
